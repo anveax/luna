@@ -1,0 +1,14 @@
+{
+    "type": "codefrag",
+    "format": "cukf",
+    "func_name": "field_gpu",
+    "params": [
+        {"kind": "input", "format": "real64_array", "type": "blob", "shape": [3, {"param": 1}]},
+        {"kind": "input", "format": "int32", "type": "int32"},
+        {"kind": "input", "format": "int32", "type": "int32"},
+        {"kind": "input", "format": "int32", "type": "int32"},
+        {"kind": "output", "format": "real64_array", "type": "blob", "shape": [{"param": 3}, {"param": 2}]}
+    ],
+    "launch": {"extent": [{"param": 2}, {"param": 3}], "block": [32, 8]},
+    "src": "./field.cu"
+}

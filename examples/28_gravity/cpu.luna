@@ -1,0 +1,14 @@
+import field_cpu(in blob bodies, in int n, in int width, in int height, out blob field);
+
+sub gravity(bodies, n, width, height, field) {
+    name bodies, n, width, height, field;
+    field_cpu(bodies, n, width, height, field);
+}
+
+interface "clif" main (
+    "path" => blob bodies,
+    "string" => int n,
+    "string" => int width,
+    "string" => int height,
+    "path" <= blob field
+) on gravity;

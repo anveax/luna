@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eo pipefail
+cd "$(dirname "$0")"
+options=()
+if [[ ${AZ_CUDA:-gpu} == emulate ]] || ! command -v "${NVCC:-nvcc}" >/dev/null; then
+    echo "No GPU run. Checking CUKF wrapper generation and CPU results."
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    node ../../scripts/gen_clif_cuda_wrapper.js field_gpu "$tmp" >/dev/null
+    options+=(--cpu-only)
+fi
+python3 benchmark.py --width 35 --height 11 --bodies 257 --runs 2 "${options[@]}"
